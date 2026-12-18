@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "taller_line",
+      "front_man": "taller_line_assistant",
+      "aliases": [
+        "taller_line",
+        "taller_line_assistant"
+      ],
+      "url": "taller_line"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

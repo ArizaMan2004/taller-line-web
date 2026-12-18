@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Cardón Courier ships parcels from Coro to 20 Venezuelan cities. Rates, transit days and an assistant other agentic websites can ask for shipping quotes.">
+    <title>Cardón Courier · Shipping from Coro</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Cardón <span>Courier</span></a>
+      <nav aria-label="Main navigation"><a href="#rates">Rates</a><a href="#quote">Quote</a><a href="#branch">Branch</a><a href="#assistant">Ask us</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Parcels from Coro · 20 cities</p>
+        <h1 id="welcome">From Coro to all of Venezuela.</h1>
+        <p>Branch-to-branch parcel shipping with clear prices by zone and weight. Ask our assistant, or let your shop's own agent ask it for you.</p>
+        <p id="demo-note" class="demo-note">Demo courier for the Open Agentic Web Challenge. Prices and branches are made up; nothing is shipped or booked here.</p>
+      </section>
+
+      <section id="rates" aria-labelledby="rates-heading">
+        <h2 id="rates-heading">Rates from Coro</h2>
+        <p>Each package pays the first kilogram, then each further kilogram or part of one. Up to 30 kg per package and 10 packages per shipment. Door delivery adds $2.00 per shipment.</p>
+        <div class="table-wrap">
+          <table class="rates">
+            <thead><tr><th scope="col">Zone</th><th scope="col">Cities</th><th scope="col">First kg</th><th scope="col">Each extra kg</th><th scope="col">Transit</th></tr></thead>
+            <tbody id="rates-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="quote" class="cart quote" aria-labelledby="quote-heading">
+        <h2 id="quote-heading">Quote a shipment</h2>
+        <form id="quote-form">
+          <div class="field-row">
+            <div>
+              <label for="ship-city">Destination</label>
+              <select id="ship-city" name="city"></select>
+            </div>
+            <div>
+              <label for="ship-weight">Kg per package</label>
+              <input id="ship-weight" name="weightKg" type="number" min="0.1" max="30" step="0.1" value="1" required>
+            </div>
+            <div>
+              <label for="ship-packages">Packages</label>
+              <input id="ship-packages" name="packages" type="number" min="1" max="10" step="1" value="1" required>
+            </div>
+          </div>
+          <label class="check"><input id="ship-door" name="doorDelivery" type="checkbox"> Door delivery (+$2.00)</label>
+          <button type="submit">Get the price</button>
+        </form>
+        <p id="quote-result" class="quote-output" role="status"></p>
+      </section>
+
+      <section id="branch" class="visit" aria-labelledby="branch-heading">
+        <h2 id="branch-heading">Our Coro branch</h2>
+        <p id="branch-note">We collect parcels at our Coro branch and from shops in the city center on weekday afternoons. This page is a demo, so it gives no street address.</p>
+        <p id="opening-hours">Open Monday to Friday, 8:00 to 17:00, and Saturday, 8:00 to 12:00 (Venezuela time). Parcels handed in by 14:00 on a weekday leave the same day.</p>
+        <p id="packing-note">Pack prints flat in a sealed box or a waterproof bag; roll banners in a tube. We weigh every package at the branch, and the price follows that weight.</p>
+        <p id="booking-note">Shipments are booked and paid at the branch, in US dollars or bolívares at the day's BCV rate. We take no bookings or payments online.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Cardón Courier</h2>
+        <p>Ask which cities we serve, what a parcel costs and how long it takes, in English or Spanish. Other agentic websites, such as a print shop's assistant, can ask for the same quotes.</p>
+        <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Cardón Courier · Coro, Venezuela · A demo for the Open Agentic Web · <a href="https://github.com/ArizaMan2004/taller-line-web">Source code</a></footer>
+  </body>
+</html>

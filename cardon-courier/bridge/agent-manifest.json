@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "cardon_courier"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

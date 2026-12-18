@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Taller Line, a print and laser shop in Coro, Venezuela: prices, instant quotes, order requests, order tracking and an assistant any AI agent can talk to.">
+    <title>Taller Line · Print &amp; laser shop · Coro</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Taller <span>Line</span></a>
+      <nav aria-label="Main navigation"><a href="#catalog">Prices</a><a href="#order">Your order</a><a href="#track">Track</a><a href="#visit">Find us</a><a href="#assistant">Ask us</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Print &amp; laser shop · Coro, Venezuela</p>
+        <h1 id="welcome">Prices you can see.<br>Quotes any agent can ask for.</h1>
+        <p>Business cards, flyers, stickers, banners, vinyl and laser cutting. Get a quote in seconds, send your order request, and track it with your code.</p>
+        <p id="demo-note" class="demo-note">Demo shop for the Open Agentic Web Challenge. Order requests are stored only in this browser; nothing is printed, charged or sent.</p>
+      </section>
+
+      <section id="catalog" aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">Prices</h2>
+        <p id="catalog-note">Prices in US dollars. Cards, flyers and stickers come in packs of 100, with 10% off from 1,000 units in one job. Banners and vinyl are priced by area, at least 0.5 m² per job. Laser jobs are priced by machine minute, at least 10 minutes.</p>
+        <div id="catalog-items" class="menu-items catalog-grid"></div>
+        <noscript>Please enable JavaScript to see prices and send an order request.</noscript>
+      </section>
+
+      <div id="order" class="ordering-layout">
+        <section class="cart quote" aria-labelledby="quote-heading">
+          <h2 id="quote-heading">Quote a job</h2>
+          <form id="quote-form">
+            <label for="job-product">Product</label>
+            <select id="job-product" name="product"></select>
+            <div id="qty-fields">
+              <label for="job-quantity">Quantity</label>
+              <input id="job-quantity" name="quantity" type="number" min="1" max="20000" step="1" value="100">
+            </div>
+            <div id="size-fields" hidden>
+              <div class="field-row">
+                <div>
+                  <label for="job-width">Width (cm)</label>
+                  <input id="job-width" name="widthCm" type="number" min="1" max="320" step="1" value="100" disabled>
+                </div>
+                <div>
+                  <label for="job-height">Height (cm)</label>
+                  <input id="job-height" name="heightCm" type="number" min="1" max="1500" step="1" value="100" disabled>
+                </div>
+                <div>
+                  <label for="job-copies">Copies</label>
+                  <input id="job-copies" name="copies" type="number" min="1" max="500" step="1" value="1" disabled>
+                </div>
+              </div>
+            </div>
+            <div id="minutes-fields" hidden>
+              <label for="job-minutes">Machine minutes</label>
+              <input id="job-minutes" name="minutes" type="number" min="1" max="600" step="1" value="10" disabled>
+              <small>Not sure? Send us the file after ordering and we confirm the minutes before cutting.</small>
+            </div>
+            <p id="quote-output" class="quote-output" role="status"></p>
+            <button id="add-job" type="submit">Add to order</button>
+          </form>
+        </section>
+
+        <section class="cart" aria-labelledby="cart-heading">
+          <h2 id="cart-heading">Your order</h2>
+          <p id="empty-jobs">No jobs yet. Quote a job and add it here.</p>
+          <ul id="job-items" class="cart-items"></ul>
+          <p class="total">Total <strong id="jobs-total">$0.00</strong></p>
+          <p id="totals-breakdown" class="demo-note"></p>
+          <form id="order-form">
+            <label for="customer-name">Your name</label>
+            <input id="customer-name" name="customerName" autocomplete="name" required maxlength="80">
+            <label for="customer-phone">WhatsApp number</label>
+            <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required maxlength="24" placeholder="+58 412 1234567">
+            <label for="service">Turnaround</label>
+            <select id="service" name="service">
+              <option value="standard">Standard (3 business days)</option>
+              <option value="rush">Rush (next business day, +30%)</option>
+            </select>
+            <label for="fulfillment">Pickup or delivery</label>
+            <select id="fulfillment" name="fulfillment">
+              <option value="pickup">Pickup at the shop (free)</option>
+              <option value="delivery">Delivery in Coro ($3.00)</option>
+            </select>
+            <div id="delivery-fields" hidden>
+              <label for="address">Delivery address</label>
+              <textarea id="address" name="address" autocomplete="street-address" rows="2" maxlength="200" disabled></textarea>
+            </div>
+            <label for="notes">Notes for the shop (optional)</label>
+            <textarea id="notes" name="notes" rows="2" maxlength="300" placeholder="Colors, paper, a deadline..."></textarea>
+            <button id="place-order" type="submit" disabled>Send order request</button>
+          </form>
+        </section>
+      </div>
+      <p id="jobs-status" class="visually-hidden" role="status"></p>
+
+      <section id="confirmation" class="confirmation" aria-labelledby="confirmation-heading" tabindex="-1" hidden>
+        <p class="eyebrow">Thank you</p>
+        <h2 id="confirmation-heading">Order request received</h2>
+        <p id="order-summary"></p>
+        <ul id="order-items"></ul>
+        <p id="order-total"></p>
+        <p id="order-ready"></p>
+        <p>This is a demo: we keep the request in this browser only. Nothing is charged.</p>
+      </section>
+
+      <section id="track" class="visit" aria-labelledby="track-heading">
+        <h2 id="track-heading">Track an order</h2>
+        <form id="track-form" class="track-form">
+          <div>
+            <label for="track-code">Order code</label>
+            <input id="track-code" name="orderCode" required maxlength="12" placeholder="TL-1041">
+          </div>
+          <div>
+            <label for="track-name">Last name</label>
+            <input id="track-name" name="lastName" required maxlength="40" autocomplete="family-name">
+          </div>
+          <button type="submit">Check status</button>
+        </form>
+        <p id="track-result" role="status"></p>
+      </section>
+
+      <section id="visit" class="visit" aria-labelledby="visit-heading">
+        <h2 id="visit-heading">Find us</h2>
+        <p id="location-note">We are a small print and laser shop in Coro, Falcón, Venezuela. This page is a demo, so it gives no street address or phone number.</p>
+        <p id="opening-hours">Open Monday to Friday, 8:00 to 17:00, and Saturday, 8:00 to 12:00 (Venezuela time, UTC−4). Closed on Sundays.</p>
+        <p id="turnaround-note">Standard orders are ready 3 business days after we receive your files; rush orders the next business day. Business days are Monday to Saturday.</p>
+        <p id="files-note">After you send an order request, we write to your WhatsApp to collect your print files: PDF at 300 dpi for print, SVG or PDF vectors for laser and cut vinyl. We check every file before printing.</p>
+        <p id="payment-note">You pay when you pick up or receive your order, in US dollars cash, bolívares by Pago Móvil at the day's BCV rate, or Zelle. We take no payment online.</p>
+        <p id="delivery-note">Delivery covers the city of Coro only and costs $3.00 per order. To other cities, we hand your order to our partner <a href="https://cardon-courier.vercel.app/">Cardón Courier</a>, at the customer's cost, paid at its branch; every quote shows an estimated packed weight for shipping.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Taller Line</h2>
+        <p>Ask about prices and turnaround in English or Spanish, let the assistant build your order list, send an order request for you, or check an order's status. For other cities, it can ask our partner Cardón Courier's assistant what shipping costs, after you agree. Other agentic websites can ask this assistant for prices and quotes too.</p>
+        <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. You confirm an order request before it is sent.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Taller Line · Print &amp; laser shop · Coro, Venezuela · A demo for the Open Agentic Web · <a href="https://github.com/ArizaMan2004/taller-line-web">Source code</a></footer>
+  </body>
+</html>

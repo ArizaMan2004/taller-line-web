@@ -1,0 +1,80 @@
+{
+  "brand": "Cardón Courier Assistant",
+  "networks": [
+    {
+      "name": "cardon_courier",
+      "front_man": "cardon_courier_assistant",
+      "hocon": "./cardon_courier.network.json",
+      "description": "Prices and transit days for parcels from Coro to 20 Venezuelan cities, by zone and weight.",
+      "tags": [
+        "agentified-website",
+        "courier",
+        "shipping",
+        "venezuela",
+        "spanish"
+      ],
+      "sample_queries": [
+        "How much to send a 2.5 kg box from Coro to Caracas?",
+        "¿Cuánto tarda un paquete a Mérida y cuánto cuesta con entrega a domicilio?",
+        "Which cities in Falcón do you serve?",
+        "Can I book and pay for a shipment here?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no partner sites. Other agent sites may run this network with the two reads its action bridge shares with every site: the rate table and a shipping quote."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "cardon_courier",
+    "front_man": "cardon_courier_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2f5d3a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "cardon_courier",
+        "front_man": "cardon_courier_assistant",
+        "aliases": [
+          "cardon_courier",
+          "cardon_courier_assistant"
+        ],
+        "url": "cardon_courier"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_courier_state",
+      "quote_shipment"
+    ]
+  }
+}

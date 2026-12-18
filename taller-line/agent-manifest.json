@@ -1,0 +1,89 @@
+{
+  "brand": "Taller Line Assistant",
+  "networks": [
+    {
+      "name": "taller_line",
+      "front_man": "taller_line_assistant",
+      "hocon": "./taller_line.network.json",
+      "description": "Get prices and quotes for business cards, flyers, stickers, banners, vinyl and laser cutting at Taller Line in Coro, Venezuela, build an order list, send an order request and track an order.",
+      "tags": [
+        "agentified-website",
+        "print-shop",
+        "small-business",
+        "venezuela",
+        "spanish"
+      ],
+      "sample_queries": [
+        "How much are 500 business cards, and when would they be ready?",
+        "¿Cuánto cuesta un pendón de 2 metros por 1 metro con entrega urgente?",
+        "How much would it cost to ship 1,000 flyers to Mérida?",
+        "Add 300 flyers and 200 stickers to my order.",
+        "Send my order for pickup, standard service. I'm Ana Rivas, WhatsApp +58 414 5550101.",
+        "What is the status of order TL-1041? My last name is González.",
+        "Can you print a t-shirt and take my card payment?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://cardon-courier.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers (Cardón Courier, for shipping quotes), after the visitor agrees, plus page-local actions. Other agent sites may run this network with the two reads its action bridge shares: the catalog and a quote."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "taller_line",
+    "front_man": "taller_line_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5c78"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "taller_line",
+        "front_man": "taller_line_assistant",
+        "aliases": [
+          "taller_line",
+          "taller_line_assistant"
+        ],
+        "url": "taller_line"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shop_state",
+      "quote_job",
+      "add_job",
+      "drop_job",
+      "place_order_request",
+      "track_order"
+    ]
+  }
+}

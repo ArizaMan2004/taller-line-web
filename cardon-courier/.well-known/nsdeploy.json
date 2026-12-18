@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "cardon_courier",
+      "front_man": "cardon_courier_assistant",
+      "aliases": [
+        "cardon_courier",
+        "cardon_courier_assistant"
+      ],
+      "url": "cardon_courier"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
